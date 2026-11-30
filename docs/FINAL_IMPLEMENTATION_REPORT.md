@@ -6,8 +6,8 @@ IMPLEMENTED BUT NOT VERIFIED · BLOCKED · NOT IMPLEMENTED.
 ## Repository
 - Remote: https://github.com/g-zenr/SSO.git
 - Branch: main
-- Commits: 10 (clean working tree)
-- Latest commit: fb8fa3a (full: fb8fa3afeae295d65b4aae7c0db651e423cd3462)
+- Commits: 12 (clean working tree)
+- Latest commit: ea507ba
 - Pull request: NOT created (no push performed; owner authorization for remote write not confirmed)
 
 ## Environment (Phase 00)
@@ -36,7 +36,7 @@ IMPLEMENTED BUT NOT VERIFIED · BLOCKED · NOT IMPLEMENTED.
 | 03 Schema & DB security | LOCAL VERIFIED + HOSTED VERIFIED (migrations, RLS, runtime role) |
 | 04 Identity lifecycle | LOCAL VERIFIED (service + Supabase adapter) |
 | 05 OIDC validation | LOCAL VERIFIED (purpose-specific validation) |
-| 06 Multi-tenancy | IMPLEMENTED (schema + RLS); API NOT IMPLEMENTED |
+| 06 Multi-tenancy | LOCAL VERIFIED (service + membership-gated API) |
 | 07 App registry | IMPLEMENTED (schema); API NOT IMPLEMENTED |
 | 08 RBAC | IMPLEMENTED (schema); engine NOT IMPLEMENTED |
 | 09 ABAC/ReBAC (OPA) | LOCAL VERIFIED (default-deny engine) |
