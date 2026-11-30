@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Go build & test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27"
+          cache: true
+      - run: go vet ./...
+      - run: go test -race ./...
+
+  frontend:
+    name: Frontend typecheck & test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - working-directory: web
+        run: npm ci
+      - working-directory: web
+        run: npm run typecheck
+      - working-directory: web
+        run: npm test
+
+  contract:
+    name: OpenAPI contract validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npx --yes @apidevtools/swagger-cli validate api/openapi.yaml
+
+  database:
+    name: Migrations & RLS tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          docker run -d --name pg -e POSTGRES_PASSWORD=test -e POSTGRES_DB=postgres -p 55432:5432 postgres:17
+          for i in $(seq 1 30); do docker exec pg pg_isready -U postgres && break; sleep 1; done
+          for f in supabase/tests/local/00_auth_stub.sql supabase/migrations/000*.sql; do
+            docker exec -i pg psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f - < "$f"
+          done
+          docker exec -i pg psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f - < supabase/tests/local/01_rls_privileges.test.sql
