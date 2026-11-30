@@ -13,6 +13,9 @@ import (
 	"github.com/g-zenr/SSO/internal/platform/logging"
 	"github.com/g-zenr/SSO/internal/platform/server"
 	authz "github.com/g-zenr/SSO/internal/authorization"
+	"github.com/g-zenr/SSO/internal/applications"
+	"github.com/g-zenr/SSO/internal/rbac"
+	"github.com/g-zenr/SSO/internal/tenants"
 )
 
 func main() {
@@ -37,7 +40,12 @@ func main() {
 		logger.Error("authorization engine init failed", slog.String("error", err.Error()))
 		os.Exit(1)
 	}
-	handler := server.New(cfg, h, server.WithAuthorization(authz.NewHandler(authzEngine)))
+	handler := server.New(cfg, h,
+		server.WithAuthorization(authz.NewHandler(authzEngine)),
+		server.WithTenants(tenants.NewHandler(tenants.NewService(tenants.NewMemoryRepo()))),
+		server.WithApplications(applications.NewHandler(applications.NewService(applications.NewMemoryRepo()))),
+		server.WithRBAC(rbac.NewHandler(rbac.NewService(rbac.NewMemoryRepo()))),
+	)
 
 	addr := ":8080"
 	if v := os.Getenv("API_ADDR"); v != "" {

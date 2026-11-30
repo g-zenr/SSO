@@ -1,16 +1,31 @@
 package server
 
-import authz "github.com/g-zenr/SSO/internal/authorization"
+import (
+	authz "github.com/g-zenr/SSO/internal/authorization"
+	"github.com/g-zenr/SSO/internal/applications"
+	"github.com/g-zenr/SSO/internal/rbac"
+	"github.com/g-zenr/SSO/internal/tenants"
+)
 
 // options carries optional dependencies for the router.
 type options struct {
-	authz *authz.Handler
+	authz        *authz.Handler
+	tenants      *tenants.Handler
+	applications *applications.Handler
+	rbac         *rbac.Handler
 }
 
 // Option configures optional router dependencies.
 type Option func(*options)
 
 // WithAuthorization registers the authorization decision endpoint.
-func WithAuthorization(h *authz.Handler) Option {
-	return func(o *options) { o.authz = h }
-}
+func WithAuthorization(h *authz.Handler) Option { return func(o *options) { o.authz = h } }
+
+// WithTenants registers tenant management endpoints.
+func WithTenants(h *tenants.Handler) Option { return func(o *options) { o.tenants = h } }
+
+// WithApplications registers application registry endpoints.
+func WithApplications(h *applications.Handler) Option { return func(o *options) { o.applications = h } }
+
+// WithRBAC registers RBAC endpoints.
+func WithRBAC(h *rbac.Handler) Option { return func(o *options) { o.rbac = h } }
