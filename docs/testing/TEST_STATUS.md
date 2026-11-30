@@ -4,9 +4,9 @@ Layers: go-unit, go-race, go-fuzz, db-rls, pgtap, opa, contract, fe-vitest, e2e-
 
 | Layer | Command | Status | Notes |
 |-------|---------|--------|-------|
-| go-unit | `task test` | NOT_STARTED | Go installing |
-| go-race | `task test-race` | NOT_STARTED | |
-| db-rls | `task test-db` | NOT_STARTED | needs local Postgres |
+| go-unit | `scripts/go.sh test ./...` | VERIFIED | platform pkgs pass in golang:1.27 container |
+| go-race | `scripts/go.sh test -race ./...` | NOT_STARTED | |
+| db-rls | `scripts/test-db.sh` | VERIFIED | DB-001/002, TEN-001/002/006 pass |
 | opa | `task test-policy` | NOT_STARTED | |
 | contract | `task test-contract` | NOT_STARTED | |
 | e2e | `task test-e2e` | NOT_STARTED | Playwright + local Supabase |

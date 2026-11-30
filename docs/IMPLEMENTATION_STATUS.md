@@ -10,11 +10,12 @@ IMPLEMENTED ≠ VERIFIED. VERIFIED requires reproducible acceptance evidence.
 | ENV-02 | 00 | .env.example sanitized | VERIFIED | file present |
 | MCP-00 | 00 | Supabase MCP connectivity + project match | VERIFIED | list_projects ref match |
 | MCP-01 | 00 | Scope MCP to project read-only | IN_PROGRESS | global config uses generic URL |
+| DB-03 | 03 | Apply migrations to hosted via MCP | VERIFIED | 3 migrations, 10 iam tables RLS=true |
 | FOUND-01 | 01 | Agentic knowledge base | IN_PROGRESS | docs/knowledge/* |
 | FOUND-02 | 01 | Ledgers (status/trace/security/test/decisions) | IN_PROGRESS | these files |
 | REPO-01 | 02 | Repo & app foundation (config, http, health) | NOT_STARTED | |
-| DB-01 | 03 | Version-controlled migrations | NOT_STARTED | |
-| DB-02 | 03 | Restricted runtime role + RLS | NOT_STARTED | |
+| DB-01 | 03 | Version-controlled migrations (0001-0003) | VERIFIED | local Postgres apply clean |
+| DB-02 | 03 | Restricted runtime role + RLS | VERIFIED | test-db.sh: DB-001/002, TEN-001/002/006 pass |
 | ID-01 | 04 | Identity lifecycle (Supabase Auth) | NOT_STARTED | |
 | OIDC-01 | 05 | OIDC/SSO via provider | NOT_STARTED | |
 | TEN-01 | 06 | Multi-tenancy & orgs | NOT_STARTED | |
