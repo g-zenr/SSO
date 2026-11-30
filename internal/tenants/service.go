@@ -15,11 +15,11 @@ var ErrNotFound = errors.New("tenants: not found")
 
 // Tenant is a tenant record.
 type Tenant struct {
-	ID        string
-	Slug      string
-	Name      string
-	Status    string
-	CreatedAt time.Time
+	ID        string    `json:"id"`
+	Slug      string    `json:"slug"`
+	Name      string    `json:"name"`
+	Status    string    `json:"status"`
+	CreatedAt time.Time `json:"created_at"`
 }
 
 // Repository persists tenants and memberships. Implementations MUST set the

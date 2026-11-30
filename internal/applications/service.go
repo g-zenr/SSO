@@ -22,18 +22,18 @@ var (
 
 // Application is a registered application.
 type Application struct {
-	ID               string
-	TenantID         string
-	Slug             string
-	Name             string
-	Description      string
-	ProviderClientID string
-	ClientType       string
-	RedirectURIs     []string
-	Scopes           []string
-	Status           string
-	CreatedAt        time.Time
-	UpdatedAt        time.Time
+	ID               string    `json:"id"`
+	TenantID         string    `json:"tenant_id"`
+	Slug             string    `json:"slug"`
+	Name             string    `json:"name"`
+	Description      string    `json:"description"`
+	ProviderClientID string    `json:"provider_client_id"`
+	ClientType       string    `json:"client_type"`
+	RedirectURIs     []string  `json:"redirect_uris"`
+	Scopes           []string  `json:"scopes"`
+	Status           string    `json:"status"`
+	CreatedAt        time.Time `json:"created_at"`
+	UpdatedAt        time.Time `json:"updated_at"`
 }
 
 // ServicePrincipal is a restricted machine identity with a hashed secret.

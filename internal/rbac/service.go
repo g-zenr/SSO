@@ -52,11 +52,11 @@ type Permission struct {
 
 // Role is a system (TenantID=="") or custom role.
 type Role struct {
-	ID       string
-	TenantID string
-	Key      string
-	Name     string
-	IsSystem bool
+	ID       string `json:"id"`
+	TenantID string `json:"tenant_id"`
+	Key      string `json:"key"`
+	Name     string `json:"name"`
+	IsSystem bool   `json:"is_system"`
 }
 
 // RoleAssignment binds a role to a profile at a scope.
