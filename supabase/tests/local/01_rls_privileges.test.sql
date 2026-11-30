@@ -86,5 +86,17 @@ select test_assert(
   (select rolsuper from pg_roles where rolname = 'sso_runtime') = false,
   'DB-002 runtime role must not be superuser');
 
+-- AUD-001: runtime role cannot delete audit records (append-only).
+reset role;
+select test_assert(
+  not has_table_privilege('sso_runtime','audit.security_events','DELETE'),
+  'AUD-001 runtime role must not be able to delete audit');
+select test_assert(
+  not has_table_privilege('sso_runtime','audit.decision_events','DELETE'),
+  'AUD-001 runtime role must not be able to delete decision events');
+select test_assert(
+  has_table_privilege('sso_runtime','audit.security_events','INSERT'),
+  'AUD-001 runtime role must be able to append audit');
+
 reset role;
 \echo 'ALL RLS/PRIVILEGE TESTS PASSED'

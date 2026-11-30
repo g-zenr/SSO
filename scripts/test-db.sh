@@ -23,7 +23,9 @@ for f in \
   supabase/tests/local/00_auth_stub.sql \
   supabase/migrations/0001_init_schemas_roles_tenant_context.sql \
   supabase/migrations/0002_iam_identity_tenancy.sql \
-  supabase/migrations/0003_iam_applications.sql ; do
+  supabase/migrations/0003_iam_applications.sql \
+  supabase/migrations/0004_authz_rbac.sql \
+  supabase/migrations/0005_policy_audit.sql ; do
   echo "apply $f"
   apply "$REPO/$f"
 done

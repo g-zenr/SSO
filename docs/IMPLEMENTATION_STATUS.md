@@ -21,7 +21,7 @@ IMPLEMENTED ≠ VERIFIED. VERIFIED requires reproducible acceptance evidence.
 | TEN-01 | 06 | Multi-tenancy & orgs | NOT_STARTED | |
 | APP-01 | 07 | Application registry | NOT_STARTED | |
 | RBAC-01 | 08 | Granular RBAC | NOT_STARTED | |
-| ABAC-01 | 09 | ABAC/ReBAC via embedded OPA | NOT_STARTED | |
+| ABAC-01 | 09 | ABAC/ReBAC via embedded OPA (default-deny, explicit-deny, guardrails) | VERIFIED | opa_test.go: default deny, ABAC-004, AUTH-008, ABAC-006 |
 | POL-01 | 10 | Policy management + authz API | NOT_STARTED | |
 | SES-01 | 11 | Sessions/MFA/security ops | NOT_STARTED | |
 | FE-01 | 12 | React IAM console | NOT_STARTED | |
