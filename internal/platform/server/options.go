@@ -3,6 +3,8 @@ package server
 import (
 	authz "github.com/g-zenr/SSO/internal/authorization"
 	"github.com/g-zenr/SSO/internal/applications"
+	"github.com/g-zenr/SSO/internal/audit"
+	"github.com/g-zenr/SSO/internal/governance"
 	"github.com/g-zenr/SSO/internal/orgs"
 	"github.com/g-zenr/SSO/internal/policy"
 	"github.com/g-zenr/SSO/internal/rbac"
@@ -17,6 +19,8 @@ type options struct {
 	rbac         *rbac.Handler
 	orgs         *orgs.Handler
 	policy       *policy.Handler
+	audit        *audit.Handler
+	governance   *governance.Handler
 }
 
 // Option configures optional router dependencies.
@@ -39,3 +43,9 @@ func WithOrgs(h *orgs.Handler) Option { return func(o *options) { o.orgs = h } }
 
 // WithPolicy registers Policy Studio endpoints.
 func WithPolicy(h *policy.Handler) Option { return func(o *options) { o.policy = h } }
+
+// WithAudit registers audit endpoints.
+func WithAudit(h *audit.Handler) Option { return func(o *options) { o.audit = h } }
+
+// WithGovernance registers governance endpoints.
+func WithGovernance(h *governance.Handler) Option { return func(o *options) { o.governance = h } }
