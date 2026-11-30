@@ -12,8 +12,9 @@ GO_IMAGE="${GO_IMAGE:-golang:1.27-alpine}"
 PG_CONTAINER="${PG_CONTAINER:-sso-pg-test}"
 
 go_run() {
-  docker run --rm -v "${REPO_WIN}:/app" -w /app \
-    -e GOFLAGS=-mod=mod -e GOCACHE=/tmp/gocache -e GOTMPDIR=/tmp \
+  docker run --rm -v "${REPO_WIN}:/app" \
+    -v sso-gomod:/go/pkg/mod -v sso-gocache:/root/.cache/go-build \
+    -w /app -e GOFLAGS=-mod=mod \
     ${CGO:+-e CGO_ENABLED=1} "$GO_IMAGE" sh -c "$1"
 }
 
