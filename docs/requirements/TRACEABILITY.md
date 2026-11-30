@@ -6,6 +6,10 @@ Requirement IDs map to tests. Filled as features land.
 |--------|-------------|--------|-------|-------|
 | AUTH-001 | Valid authentication succeeds | identity | | NOT_STARTED |
 | AUTH-002 | Invalid credentials denied | identity | | NOT_STARTED |
+| AUTH-003 | Expired tokens denied | oidc | internal/authentication/oidc/validate_test.go | VERIFIED |
+| AUTH-004 | Incorrect issuer denied | oidc | internal/authentication/oidc/validate_test.go | VERIFIED |
+| AUTH-005 | Incorrect application binding denied | oidc | internal/authentication/oidc/validate_test.go | VERIFIED |
+| AUTH-006 | ID token misuse denied | oidc | internal/authentication/oidc/validate_test.go | VERIFIED |
 | AUTH-007 | Revoked sessions denied within window | sessions | | NOT_STARTED |
 | AUTH-008 | Missing privileged MFA denied | authz | internal/authorization/opa_test.go | VERIFIED |
 | SSO-001 | Two apps share identity securely | oidc | | NOT_STARTED |

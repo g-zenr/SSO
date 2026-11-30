@@ -16,8 +16,8 @@ IMPLEMENTED ≠ VERIFIED. VERIFIED requires reproducible acceptance evidence.
 | REPO-01 | 02 | Repo & app foundation (config, http, health) | NOT_STARTED | |
 | DB-01 | 03 | Version-controlled migrations (0001-0003) | VERIFIED | local Postgres apply clean |
 | DB-02 | 03 | Restricted runtime role + RLS | VERIFIED | test-db.sh: DB-001/002, TEN-001/002/006 pass |
-| ID-01 | 04 | Identity lifecycle (Supabase Auth) | NOT_STARTED | |
-| AUTH-01 | 05 | OIDC/SSO via provider | NOT_STARTED | |
+| ID-01 | 04 | Identity lifecycle (Supabase Auth authority) | VERIFIED | identity/service_test.go |
+| OIDC-01 | 05 | OIDC token validation profiles (ID/access/service) | VERIFIED | oidc/validate_test.go: AUTH-003/004/005/006/008 |
 | AUTH-01 | 05 | OIDC/SSO via provider | NOT_STARTED | |
 | AUTHZ-01 | 10 | Authorization API (/api/v1/authorize) + OpenAPI | VERIFIED | http_test.go + openapi.yaml |
 | TEN-01 | 06 | Multi-tenancy & orgs | NOT_STARTED | |
