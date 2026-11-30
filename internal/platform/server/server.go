@@ -16,7 +16,7 @@ import (
 )
 
 // New builds the application router with the standard middleware stack.
-func New(cfg config.Config, h *health.Handler) http.Handler {
+func New(cfg config.Config, h *health.Handler, opts ...Option) http.Handler {
 	r := chi.NewRouter()
 	r.Use(httpx.CorrelationID)
 	r.Use(httpx.Recover)
@@ -28,6 +28,11 @@ func New(cfg config.Config, h *health.Handler) http.Handler {
 	r.Get("/healthz", h.Live)
 	r.Get("/readyz", h.Ready)
 
+	var o options
+	for _, fn := range opts {
+		fn(&o)
+	}
+
 	r.Route("/api/v1", func(r chi.Router) {
 		r.Get("/ping", func(w http.ResponseWriter, req *http.Request) {
 			httpx.WriteJSON(w, http.StatusOK, map[string]string{
@@ -36,6 +41,9 @@ func New(cfg config.Config, h *health.Handler) http.Handler {
 				"service":      "sso-api",
 			})
 		})
+		if o.authz != nil {
+			r.Post("/authorize", o.authz.Authorize)
+		}
 	})
 	return r
 }

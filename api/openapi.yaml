@@ -1,0 +1,141 @@
+openapi: 3.1.0
+info:
+  title: SSO Platform API
+  version: 0.1.0
+  description: >
+    Central SSO and IAM platform API. All authorization decisions are default-deny.
+    Protected routes declare their authorization requirement in security.
+servers:
+  - url: http://localhost:8080
+    description: Local development
+paths:
+  /healthz:
+    get:
+      summary: Liveness probe
+      security: []
+      responses:
+        "200":
+          description: Service is alive
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+  /readyz:
+    get:
+      summary: Readiness probe
+      security: []
+      responses:
+        "200":
+          description: Dependencies are ready
+        "503":
+          description: A dependency is unavailable
+  /api/v1/ping:
+    get:
+      summary: Lightweight service check
+      security: []
+      responses:
+        "200":
+          description: Pong
+  /api/v1/authorize:
+    post:
+      summary: Evaluate a single authorization decision
+      description: >
+        Returns a decision with effect, reason codes, obligations and policy
+        version. Default-deny: invalid input never yields an allow.
+      security:
+        - bearerAuth: []
+      x-authorization-required: "authorize.evaluate"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuthorizeRequest"
+      responses:
+        "200":
+          description: Decision (allow or deny)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthorizeResponse"
+        "400":
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    AuthorizeRequest:
+      type: object
+      required: [tenant_id, subject_id, action, resource]
+      properties:
+        tenant_id:
+          type: string
+        application:
+          type: string
+        subject_id:
+          type: string
+        action:
+          type: string
+        resource:
+          type: string
+        resource_id:
+          type: string
+        attributes:
+          type: object
+          additionalProperties: true
+        relationships:
+          type: object
+          additionalProperties: true
+        mfa:
+          type: boolean
+        step_up_fresh:
+          type: boolean
+    AuthorizeResponse:
+      type: object
+      required: [decision_id, effect, reason_codes, policy_version]
+      properties:
+        decision_id:
+          type: string
+        effect:
+          type: string
+          enum: [allow, deny]
+        reason_codes:
+          type: array
+          items:
+            type: string
+        obligations:
+          type: array
+          items:
+            $ref: "#/components/schemas/Obligation"
+        policy_version:
+          type: string
+    Obligation:
+      type: object
+      properties:
+        type:
+          type: string
+        fields:
+          type: array
+          items:
+            type: string
+        filter:
+          type: object
+          additionalProperties: true
+    Error:
+      type: object
+      required: [error, code]
+      properties:
+        error:
+          type: string
+        code:
+          type: string

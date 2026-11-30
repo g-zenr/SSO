@@ -12,6 +12,7 @@ import (
 	"github.com/g-zenr/SSO/internal/platform/health"
 	"github.com/g-zenr/SSO/internal/platform/logging"
 	"github.com/g-zenr/SSO/internal/platform/server"
+	authz "github.com/g-zenr/SSO/internal/authorization"
 )
 
 func main() {
@@ -30,7 +31,13 @@ func main() {
 	defer stop()
 
 	h := health.New() // dependency checkers added as integrations land
-	handler := server.New(cfg, h)
+
+	authzEngine, err := authz.NewOPAEngine()
+	if err != nil {
+		logger.Error("authorization engine init failed", slog.String("error", err.Error()))
+		os.Exit(1)
+	}
+	handler := server.New(cfg, h, server.WithAuthorization(authz.NewHandler(authzEngine)))
 
 	addr := ":8080"
 	if v := os.Getenv("API_ADDR"); v != "" {
