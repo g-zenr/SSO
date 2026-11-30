@@ -31,7 +31,7 @@ IMPLEMENTED ≠ VERIFIED. VERIFIED requires reproducible acceptance evidence.
 | SDK-01 | 14 | Go SDK (typed authz client, safe errors) | VERIFIED | sdk/go/sso_test.go: allow, transport-deny, http-deny |
 | FE-01 | 12 | React IAM console foundation | VERIFIED | web: typecheck + vitest |
 | QA-01 | 15 | Test architecture + Playwright | NOT_STARTED | |
-| SEC-01 | 16 | Security/perf/recovery audit | NOT_STARTED | |
+| SEC-01 | 16 | Security/perf/recovery audit | IN_PROGRESS | gitleaks clean (tree+history) |
 | CI-01 | 17 | CI/CD + release | NOT_STARTED | |
 
 ## External blockers
