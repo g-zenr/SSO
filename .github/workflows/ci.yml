@@ -59,3 +59,27 @@ jobs:
             docker exec -i pg psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f - < "$f"
           done
           docker exec -i pg psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f - < supabase/tests/local/01_rls_privileges.test.sql
+
+  security:
+    name: Security scans
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.27"
+      - run: go install golang.org/x/vuln/cmd/govulncheck@latest
+      - run: $(go env GOPATH)/bin/govulncheck ./...
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npx --yes @apidevtools/swagger-cli validate api/openapi.yaml
+
+  knowledge:
+    name: Knowledge validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh scripts/knowledge-check.sh
