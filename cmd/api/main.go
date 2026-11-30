@@ -15,6 +15,7 @@ import (
 	authz "github.com/g-zenr/SSO/internal/authorization"
 	"github.com/g-zenr/SSO/internal/applications"
 	"github.com/g-zenr/SSO/internal/orgs"
+	"github.com/g-zenr/SSO/internal/policy"
 	"github.com/g-zenr/SSO/internal/rbac"
 	"github.com/g-zenr/SSO/internal/tenants"
 )
@@ -47,6 +48,7 @@ func main() {
 		server.WithApplications(applications.NewHandler(applications.NewService(applications.NewMemoryRepo()))),
 		server.WithRBAC(rbac.NewHandler(rbac.NewService(rbac.NewMemoryRepo()))),
 		server.WithOrgs(orgs.NewHandler(orgs.NewService(orgs.NewMemoryRepo()))),
+		server.WithPolicy(policy.NewHandler(policy.NewService(policy.NewMemoryRepo()))),
 	)
 
 	addr := ":8080"

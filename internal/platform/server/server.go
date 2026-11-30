@@ -56,6 +56,9 @@ func New(cfg config.Config, h *health.Handler, opts ...Option) http.Handler {
 		if o.orgs != nil {
 			o.orgs.Routes(r)
 		}
+		if o.policy != nil {
+			o.policy.Routes(r)
+		}
 	})
 	return r
 }
