@@ -1,0 +1,21 @@
+# Gitleaks configuration (extend defaults; allowlist synthetic test fixtures).
+title = "SSO gitleaks"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Synthetic test fixtures and placeholders (not real secrets)"
+regexes = [
+  '''supersecret''',
+  '''sk-secret-value''',
+  '''sk-xyz''',
+  '''hunter2''',
+  '''ROTATED_PASSWORD''',
+  '''Bearer abc''',
+]
+paths = [
+  '''internal/platform/config/config_test.go''',
+  '''internal/platform/logging/logging_test.go''',
+  '''\.env\.example''',
+]
