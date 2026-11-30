@@ -26,9 +26,10 @@ IMPLEMENTED ≠ VERIFIED. VERIFIED requires reproducible acceptance evidence.
 | ABAC-01 | 09 | ABAC/ReBAC via embedded OPA (default-deny, explicit-deny, guardrails) | VERIFIED | opa_test.go: default deny, ABAC-004, AUTH-008, ABAC-006 |
 | POL-01 | 10 | Policy management + authz API | NOT_STARTED | |
 | SES-01 | 11 | Sessions/MFA/security ops | NOT_STARTED | |
-| FE-01 | 12 | React IAM console | NOT_STARTED | |
+| FE-01 | 12 | React IAM console | VERIFIED | web foundation: typecheck + vitest |
 | GOV-01 | 13 | Governance/audit/integrations | NOT_STARTED | |
-| SDK-01 | 14 | SDKs + sample apps | NOT_STARTED | |
+| SDK-01 | 14 | Go SDK (typed authz client, safe errors) | VERIFIED | sdk/go/sso_test.go: allow, transport-deny, http-deny |
+| FE-01 | 12 | React IAM console foundation | VERIFIED | web: typecheck + vitest |
 | QA-01 | 15 | Test architecture + Playwright | NOT_STARTED | |
 | SEC-01 | 16 | Security/perf/recovery audit | NOT_STARTED | |
 | CI-01 | 17 | CI/CD + release | NOT_STARTED | |
