@@ -3,6 +3,7 @@ package server
 import (
 	authz "github.com/g-zenr/SSO/internal/authorization"
 	"github.com/g-zenr/SSO/internal/applications"
+	"github.com/g-zenr/SSO/internal/orgs"
 	"github.com/g-zenr/SSO/internal/rbac"
 	"github.com/g-zenr/SSO/internal/tenants"
 )
@@ -13,6 +14,7 @@ type options struct {
 	tenants      *tenants.Handler
 	applications *applications.Handler
 	rbac         *rbac.Handler
+	orgs         *orgs.Handler
 }
 
 // Option configures optional router dependencies.
@@ -29,3 +31,6 @@ func WithApplications(h *applications.Handler) Option { return func(o *options) 
 
 // WithRBAC registers RBAC endpoints.
 func WithRBAC(h *rbac.Handler) Option { return func(o *options) { o.rbac = h } }
+
+// WithOrgs registers organization/department/group endpoints.
+func WithOrgs(h *orgs.Handler) Option { return func(o *options) { o.orgs = h } }

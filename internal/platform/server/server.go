@@ -53,6 +53,9 @@ func New(cfg config.Config, h *health.Handler, opts ...Option) http.Handler {
 		if o.rbac != nil {
 			o.rbac.Routes(r)
 		}
+		if o.orgs != nil {
+			o.orgs.Routes(r)
+		}
 	})
 	return r
 }
