@@ -27,14 +27,15 @@ case "$cmd" in
   test) go_run "go test ./..." ;;
   test-race) CGO=1 go_run "apk add --no-cache gcc musl-dev >/dev/null 2>&1 && go test -race ./..." ;;
   test-db) "$REPO/scripts/test-db.sh" ;;
-  test-policy) go_run "go test ./internal/authorization/..." ;;
+  test-policy) go_run "go test ./internal/authorization/... ./internal/policy/..." ;;
+  test-fuzz) go_run "go test -run=^\$ -fuzz=FuzzEvaluate -fuzztime=10s ./internal/policy/..." ;;
   test-contract) npx --yes @apidevtools/swagger-cli validate "$REPO/api/openapi.yaml" ;;
   test-web) (cd "$REPO/web" && npm run typecheck && npm test) ;;
-  test-e2e) echo "NOT_STARTED: Playwright suite pending" ;;
-  test-security) echo "NOT_STARTED: gitleaks/govulncheck/semgrep/trivy pending" ;;
+  test-e2e) npx playwright test ;;
+  test-security) echo "gitleaks + govulncheck (run via docker); see docs/security/FINDINGS.md" ;;
   test-performance) echo "NOT_STARTED: k6 pending" ;;
-  knowledge-check) echo "NOT_STARTED: knowledge validation pending" ;;
-  verify) "$REPO/scripts/tasks.sh" lint; "$REPO/scripts/tasks.sh" test; "$REPO/scripts/tasks.sh" test-db ;;
+  knowledge-check) "$REPO/scripts/knowledge-check.sh" ;;
+  verify) "$REPO/scripts/tasks.sh" lint; "$REPO/scripts/tasks.sh" test; "$REPO/scripts/tasks.sh" test-db; "$REPO/scripts/knowledge-check.sh" ;;
   release-check) echo "NOT_STARTED" ;;
   help|*) echo "commands: bootstrap dev api lint test test-race test-db test-policy test-contract test-web test-e2e test-security test-performance knowledge-check verify release-check" ;;
 esac

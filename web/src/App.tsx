@@ -1,7 +1,16 @@
 import { useState } from "react";
 import { authorize, type AuthorizeInput, type Decision } from "./lib/api";
+import { Layout } from "./components/Layout";
+import { Dashboard } from "./pages/Dashboard";
+import { Applications } from "./pages/Applications";
+import { Roles } from "./pages/Roles";
+import { Audit } from "./pages/Audit";
+import { PolicyStudio } from "./pages/PolicyStudio";
+
+type Page = "dashboard" | "applications" | "roles" | "audit" | "policy" | "simulator";
 
 export default function App() {
+  const [page, setPage] = useState<Page>("dashboard");
   const [decision, setDecision] = useState<Decision | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -30,35 +39,13 @@ export default function App() {
   }
 
   return (
-    <main style={{ fontFamily: "system-ui", maxWidth: 640, margin: "2rem auto" }}>
-      <h1>SSO Console</h1>
-      <p>Authorization decision explorer.</p>
-      <button onClick={runSample} disabled={loading}>
-        {loading ? "Evaluating…" : "Run sample decision"}
-      </button>
-      {error && <p role="alert" style={{ color: "crimson" }}>{error}</p>}
-      {decision && (
-        <section aria-live="polite" style={{ marginTop: "1rem" }}>
-          <h2>
-            Effect: <strong>{decision.effect}</strong>
-          </h2>
-          <p>Policy version: {decision.policy_version}</p>
-          <p>Reasons: {decision.reason_codes.join(", ")}</p>
-          {decision.obligations.length > 0 && (
-            <div>
-              <h3>Obligations</h3>
-              <ul>
-                {decision.obligations.map((o, i) => (
-                  <li key={i}>
-                    {o.type}
-                    {o.fields ? `: ${o.fields.join(", ")}` : ""}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </section>
-      )}
-    </main>
+    <Layout page={page} onNavigate={setPage}>
+      {page === "dashboard" && <Dashboard onSimulate={runSample} decision={decision} error={error} loading={loading} />}
+      {page === "applications" && <Applications />}
+      {page === "roles" && <Roles />}
+      {page === "audit" && <Audit />}
+      {page === "policy" && <PolicyStudio />}
+      {page === "simulator" && <Dashboard onSimulate={runSample} decision={decision} error={error} loading={loading} />}
+    </Layout>
   );
 }
