@@ -21,15 +21,15 @@ IMPLEMENTED ≠ VERIFIED. VERIFIED requires reproducible acceptance evidence.
 | AUTH-01 | 05 | OIDC/SSO via provider | NOT_STARTED | |
 | AUTHZ-01 | 10 | Authorization API (/api/v1/authorize) + OpenAPI | VERIFIED | http_test.go + openapi.yaml |
 | TEN-01 | 06 | Multi-tenancy service + API (membership-checked) | VERIFIED | tenants/service_test.go + http_test.go: non-member 404, unauth 401 |
-| APP-01 | 07 | Application registry | NOT_STARTED | |
-| RBAC-01 | 08 | Granular RBAC | NOT_STARTED | |
-| ABAC-01 | 09 | ABAC/ReBAC via embedded OPA (default-deny, explicit-deny, guardrails) | VERIFIED | opa_test.go: default deny, ABAC-004, AUTH-008, ABAC-006 |
-| POL-01 | 10 | Policy management + authz API | NOT_STARTED | |
+| APP-01 | 07 | Application registry (CRUD, suspend, service principals) | VERIFIED | applications/http_test.go: isolation, secret hashing |
+| RBAC-01 | 08 | Granular RBAC (roles, perms, assignments, grants) | VERIFIED | rbac/service_test.go: self-escalation, guardrail, expiry |
+| ABAC-01 | 09 | ABAC/ReBAC via embedded OPA (default-deny + DB resolver) | VERIFIED | opa_test.go + resolver_test.go: ABAC-003/004, RES-001 |
+| POL-01 | 10 | Policy Studio (typed conditions, compile, approve, publish, rollback) | VERIFIED | policy/service_test.go: POL-002/004 |
+| ORG-01 | 06 | Organizations, departments, groups, membership | VERIFIED | orgs/http_test.go |
 | SES-01 | 11 | Sessions/MFA/security ops | NOT_STARTED | |
-| FE-01 | 12 | React IAM console | VERIFIED | web foundation: typecheck + vitest |
-| GOV-01 | 13 | Governance/audit/integrations | NOT_STARTED | |
-| SDK-01 | 14 | Go SDK (typed authz client, safe errors) | VERIFIED | sdk/go/sso_test.go: allow, transport-deny, http-deny |
 | FE-01 | 12 | React IAM console foundation | VERIFIED | web: typecheck + vitest |
+| GOV-01 | 13 | Governance (access requests) + audit search | VERIFIED | governance + audit tests |
+| SDK-01 | 14 | Go SDK (typed authz client, safe errors) | VERIFIED | sdk/go/sso_test.go: allow, transport-deny, http-deny |
 | QA-01 | 15 | Test architecture + Playwright | NOT_STARTED | |
 | SEC-01 | 16 | Security/perf/recovery audit | IN_PROGRESS | gitleaks clean (tree+history) |
 | CI-01 | 17 | CI/CD + release | NOT_STARTED | |
