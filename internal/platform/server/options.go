@@ -8,6 +8,7 @@ import (
 	"github.com/g-zenr/SSO/internal/orgs"
 	"github.com/g-zenr/SSO/internal/policy"
 	"github.com/g-zenr/SSO/internal/rbac"
+	"github.com/g-zenr/SSO/internal/sessions"
 	"github.com/g-zenr/SSO/internal/tenants"
 )
 
@@ -21,6 +22,7 @@ type options struct {
 	policy       *policy.Handler
 	audit        *audit.Handler
 	governance   *governance.Handler
+	sessions     *sessions.Handler
 }
 
 // Option configures optional router dependencies.
@@ -49,3 +51,6 @@ func WithAudit(h *audit.Handler) Option { return func(o *options) { o.audit = h 
 
 // WithGovernance registers governance endpoints.
 func WithGovernance(h *governance.Handler) Option { return func(o *options) { o.governance = h } }
+
+// WithSessions registers session endpoints.
+func WithSessions(h *sessions.Handler) Option { return func(o *options) { o.sessions = h } }
