@@ -44,7 +44,7 @@ paths:
       summary: Evaluate a single authorization decision
       description: >
         Returns a decision with effect, reason codes, obligations and policy
-        version. Default-deny: invalid input never yields an allow.
+        version. Default-deny. Invalid input never yields an allow.
       security:
         - bearerAuth: []
       x-authorization-required: "authorize.evaluate"
@@ -67,6 +67,62 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Error"
+  /api/v1/tenants:
+    post:
+      summary: Create a tenant
+      security: [{ bearerAuth: [] }]
+      x-authorization-required: "tenant.create"
+      responses: { "201": { description: Created } }
+    get:
+      summary: List tenants
+      security: [{ bearerAuth: [] }]
+      responses: { "200": { description: OK } }
+  /api/v1/tenants/{id}:
+    get:
+      summary: Get a tenant (members only)
+      security: [{ bearerAuth: [] }]
+      x-authorization-required: "tenant.read"
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: OK }, "404": { description: Not found } }
+  /api/v1/applications:
+    post:
+      summary: Register an application
+      security: [{ bearerAuth: [] }]
+      x-authorization-required: "application.create"
+      responses: { "201": { description: Created } }
+    get:
+      summary: List applications (paginated)
+      security: [{ bearerAuth: [] }]
+      responses: { "200": { description: OK } }
+  /api/v1/applications/{id}:
+    get: { summary: Get application, security: [{ bearerAuth: [] }], responses: { "200": { description: OK } } }
+    patch: { summary: Update application, security: [{ bearerAuth: [] }], responses: { "200": { description: OK } } }
+  /api/v1/applications/{id}/suspend:
+    post: { summary: Suspend application, security: [{ bearerAuth: [] }], responses: { "200": { description: OK } } }
+  /api/v1/permissions:
+    get: { summary: List permission catalog, security: [{ bearerAuth: [] }], responses: { "200": { description: OK } } }
+  /api/v1/roles:
+    post: { summary: Create custom role, security: [{ bearerAuth: [] }], x-authorization-required: "role.create", responses: { "201": { description: Created } } }
+    get: { summary: List roles, security: [{ bearerAuth: [] }], responses: { "200": { description: OK } } }
+  /api/v1/roles/{id}/assign:
+    post: { summary: Assign role (scoped), security: [{ bearerAuth: [] }], x-authorization-required: "role.assign", responses: { "201": { description: Created } } }
+  /api/v1/grants:
+    post: { summary: Create direct grant, security: [{ bearerAuth: [] }], responses: { "201": { description: Created } } }
+    get: { summary: List grants, security: [{ bearerAuth: [] }], responses: { "200": { description: OK } } }
+  /api/v1/policies:
+    post: { summary: Create policy draft, security: [{ bearerAuth: [] }], x-authorization-required: "policy.create", responses: { "201": { description: Created } } }
+    get: { summary: List policies, security: [{ bearerAuth: [] }], responses: { "200": { description: OK } } }
+  /api/v1/policies/{id}/rollback:
+    post: { summary: Rollback policy, security: [{ bearerAuth: [] }], x-authorization-required: "policy.publish", responses: { "200": { description: OK } } }
+  /api/v1/policies/simulate:
+    post: { summary: Simulate policy conditions, security: [{ bearerAuth: [] }], responses: { "200": { description: OK } } }
+  /api/v1/audit/events:
+    get: { summary: Search audit events, security: [{ bearerAuth: [] }], x-authorization-required: "audit.read", responses: { "200": { description: OK } } }
+  /api/v1/access-requests:
+    post: { summary: Create access request, security: [{ bearerAuth: [] }], responses: { "201": { description: Created } } }
+    get: { summary: List access requests, security: [{ bearerAuth: [] }], responses: { "200": { description: OK } } }
+  /api/v1/sessions:
+    get: { summary: List sessions, security: [{ bearerAuth: [] }], responses: { "200": { description: OK } } }
 components:
   securitySchemes:
     bearerAuth:
