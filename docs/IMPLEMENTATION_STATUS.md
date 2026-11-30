@@ -20,7 +20,7 @@ IMPLEMENTED ≠ VERIFIED. VERIFIED requires reproducible acceptance evidence.
 | OIDC-01 | 05 | OIDC token validation profiles (ID/access/service) | VERIFIED | oidc/validate_test.go: AUTH-003/004/005/006/008 |
 | AUTH-01 | 05 | OIDC/SSO via provider | NOT_STARTED | |
 | AUTHZ-01 | 10 | Authorization API (/api/v1/authorize) + OpenAPI | VERIFIED | http_test.go + openapi.yaml |
-| TEN-01 | 06 | Multi-tenancy & orgs | NOT_STARTED | |
+| TEN-01 | 06 | Multi-tenancy service + API (membership-checked) | VERIFIED | tenants/service_test.go + http_test.go: non-member 404, unauth 401 |
 | APP-01 | 07 | Application registry | NOT_STARTED | |
 | RBAC-01 | 08 | Granular RBAC | NOT_STARTED | |
 | ABAC-01 | 09 | ABAC/ReBAC via embedded OPA (default-deny, explicit-deny, guardrails) | VERIFIED | opa_test.go: default deny, ABAC-004, AUTH-008, ABAC-006 |
