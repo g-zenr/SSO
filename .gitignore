@@ -1,0 +1,77 @@
+# ---- Environment & secrets ----
+.env
+.env.*
+!.env.example
+*.env
+.env.local.txt
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+secrets.*
+*.secret
+
+# ---- Database certificates / dumps ----
+*.crt
+*.cer
+*.dump
+*.sql.gz
+*.backup
+*.bak
+supabase/.temp/
+supabase/.branches/
+
+# ---- Terraform state ----
+*.tfstate
+*.tfstate.*
+.terraform/
+crash.log
+
+# ---- Runtime artifacts ----
+*.log
+logs/
+tmp/
+temp/
+dist/
+build/
+out/
+coverage/
+*.out
+*.test
+*.exe
+*.dll
+*.so
+*.dylib
+
+# ---- Browser auth states / Playwright ----
+playwright-report/
+playwright/.cache/
+test-results/
+blob-report/
+playwright/.auth/
+*storageState*.json
+*auth-state*.json
+
+# ---- Local MCP auth material ----
+.mcp-auth/
+*.mcp-auth
+opencode-auth.json
+
+# ---- Node ----
+node_modules/
+.pnpm-store/
+
+# ---- Go ----
+vendor/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# ---- Tokens ----
+*.token
+*.jwt

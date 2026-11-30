@@ -1,0 +1,37 @@
+# Implementation Status
+
+Stable task IDs. States: NOT_STARTED · IN_PROGRESS · IMPLEMENTED · VERIFIED · BLOCKED.
+IMPLEMENTED ≠ VERIFIED. VERIFIED requires reproducible acceptance evidence.
+
+| ID | Phase | Task | State | Evidence |
+|----|-------|------|-------|----------|
+| ENV-00 | 00 | Environment & tooling verification | IN_PROGRESS | see PROVIDER_CAPABILITIES.md |
+| ENV-01 | 00 | Git ignore rules verified | VERIFIED | git check-ignore output |
+| ENV-02 | 00 | .env.example sanitized | VERIFIED | file present |
+| MCP-00 | 00 | Supabase MCP connectivity + project match | VERIFIED | list_projects ref match |
+| MCP-01 | 00 | Scope MCP to project read-only | IN_PROGRESS | global config uses generic URL |
+| FOUND-01 | 01 | Agentic knowledge base | IN_PROGRESS | docs/knowledge/* |
+| FOUND-02 | 01 | Ledgers (status/trace/security/test/decisions) | IN_PROGRESS | these files |
+| REPO-01 | 02 | Repo & app foundation (config, http, health) | NOT_STARTED | |
+| DB-01 | 03 | Version-controlled migrations | NOT_STARTED | |
+| DB-02 | 03 | Restricted runtime role + RLS | NOT_STARTED | |
+| ID-01 | 04 | Identity lifecycle (Supabase Auth) | NOT_STARTED | |
+| OIDC-01 | 05 | OIDC/SSO via provider | NOT_STARTED | |
+| TEN-01 | 06 | Multi-tenancy & orgs | NOT_STARTED | |
+| APP-01 | 07 | Application registry | NOT_STARTED | |
+| RBAC-01 | 08 | Granular RBAC | NOT_STARTED | |
+| ABAC-01 | 09 | ABAC/ReBAC via embedded OPA | NOT_STARTED | |
+| POL-01 | 10 | Policy management + authz API | NOT_STARTED | |
+| SES-01 | 11 | Sessions/MFA/security ops | NOT_STARTED | |
+| FE-01 | 12 | React IAM console | NOT_STARTED | |
+| GOV-01 | 13 | Governance/audit/integrations | NOT_STARTED | |
+| SDK-01 | 14 | SDKs + sample apps | NOT_STARTED | |
+| QA-01 | 15 | Test architecture + Playwright | NOT_STARTED | |
+| SEC-01 | 16 | Security/perf/recovery audit | NOT_STARTED | |
+| CI-01 | 17 | CI/CD + release | NOT_STARTED | |
+
+## External blockers
+- Go toolchain: installing via winget (background).
+- Supabase CLI: not installed.
+- Hosted direct DB connection (DATABASE_URL/MIGRATION_DATABASE_URL): BLOCKED pending
+  credential rotation (prior password considered exposed). MCP migration path available.

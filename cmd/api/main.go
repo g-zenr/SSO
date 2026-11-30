@@ -1,0 +1,44 @@
+// Command api is the SSO platform HTTP API entrypoint.
+package main
+
+import (
+	"context"
+	"log/slog"
+	"os"
+	"os/signal"
+	"syscall"
+
+	"github.com/g-zenr/SSO/internal/platform/config"
+	"github.com/g-zenr/SSO/internal/platform/health"
+	"github.com/g-zenr/SSO/internal/platform/logging"
+	"github.com/g-zenr/SSO/internal/platform/server"
+)
+
+func main() {
+	cfg, err := config.LoadFromEnv()
+	if err != nil {
+		// Fail safe: no fallback secrets, no secret values logged (ENV-001).
+		slog.Error("configuration error", slog.String("error", err.Error()))
+		os.Exit(1)
+	}
+
+	logger := logging.New(cfg.AppEnv == config.ModeDevelopment)
+	slog.SetDefault(logger)
+	logger.Info("starting sso-api", slog.Any("config", cfg.Redacted()))
+
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	h := health.New() // dependency checkers added as integrations land
+	handler := server.New(cfg, h)
+
+	addr := ":8080"
+	if v := os.Getenv("API_ADDR"); v != "" {
+		addr = v
+	}
+	if err := server.Run(ctx, addr, handler); err != nil {
+		logger.Error("server error", slog.String("error", err.Error()))
+		os.Exit(1)
+	}
+	logger.Info("shutdown complete")
+}
