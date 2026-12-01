@@ -1,11 +1,14 @@
 import type { ReactNode } from "react";
 
-export type Page = "dashboard" | "applications" | "roles" | "audit" | "policy" | "simulator";
+export type Page = "dashboard" | "applications" | "roles" | "audit" | "policy" | "simulator" | "groups" | "grants" | "requests";
 
 const nav: { id: Page; label: string }[] = [
   { id: "dashboard", label: "Dashboard" },
   { id: "applications", label: "Applications" },
   { id: "roles", label: "Roles" },
+  { id: "grants", label: "Grants" },
+  { id: "groups", label: "Groups" },
+  { id: "requests", label: "Access Requests" },
   { id: "audit", label: "Audit Logs" },
   { id: "policy", label: "Policy Studio" },
   { id: "simulator", label: "Simulator" },

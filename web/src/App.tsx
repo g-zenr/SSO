@@ -6,8 +6,11 @@ import { Applications } from "./pages/Applications";
 import { Roles } from "./pages/Roles";
 import { Audit } from "./pages/Audit";
 import { PolicyStudio } from "./pages/PolicyStudio";
+import { Groups } from "./pages/Groups";
+import { Grants } from "./pages/Grants";
+import { AccessRequests } from "./pages/AccessRequests";
 
-type Page = "dashboard" | "applications" | "roles" | "audit" | "policy" | "simulator";
+type Page = "dashboard" | "applications" | "roles" | "audit" | "policy" | "simulator" | "groups" | "grants" | "requests";
 
 export default function App() {
   const [page, setPage] = useState<Page>("dashboard");
@@ -45,6 +48,9 @@ export default function App() {
       {page === "roles" && <Roles />}
       {page === "audit" && <Audit />}
       {page === "policy" && <PolicyStudio />}
+      {page === "groups" && <Groups />}
+      {page === "grants" && <Grants />}
+      {page === "requests" && <AccessRequests />}
       {page === "simulator" && <Dashboard onSimulate={runSample} decision={decision} error={error} loading={loading} />}
     </Layout>
   );
