@@ -1,6 +1,4 @@
 # ---- Environment & secrets ----
-.env
-.env.*
 !.env.example
 *.env
 .env.local.txt
@@ -69,9 +67,9 @@ vendor/
 .DS_Store
 Thumbs.db
 .idea/
-.vscode/*
 !.vscode/extensions.json
 
 # ---- Tokens ----
 *.token
 *.jwt
+config.bat

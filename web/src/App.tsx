@@ -9,10 +9,12 @@ import { PolicyStudio } from "./pages/PolicyStudio";
 import { Groups } from "./pages/Groups";
 import { Grants } from "./pages/Grants";
 import { AccessRequests } from "./pages/AccessRequests";
+import { AuthPortal } from "./pages/AuthPortal";
 
 type Page = "dashboard" | "applications" | "roles" | "audit" | "policy" | "simulator" | "groups" | "grants" | "requests";
 
 export default function App() {
+  const [user, setUser] = useState<string | null>(null);
   const [page, setPage] = useState<Page>("dashboard");
   const [decision, setDecision] = useState<Decision | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -39,6 +41,10 @@ export default function App() {
     } finally {
       setLoading(false);
     }
+  }
+
+  if (!user) {
+    return <AuthPortal onLoggedIn={(email) => setUser(email)} />;
   }
 
   return (

@@ -187,6 +187,7 @@
     // The base URL of your website. Used as an allow-list for redirects and for constructing URLs used
     // in emails.
     "site_url": "http://127.0.0.1:3000",
+    "uri_allow_list": "http://localhost:9001/callback,http://localhost:9002/callback",
     // The public URL that Auth serves on. Defaults to the API external URL with `/auth/v1` appended.
     // "external_url": "",
     // A list of *exact* URLs that auth providers are permitted to redirect to post authentication.
@@ -441,7 +442,7 @@
     // OAuth server configuration
     "oauth_server": {
       // Enable OAuth server functionality
-      "enabled": false,
+      "enabled": true,
       // Path for OAuth consent flow UI
       "authorization_url_path": "/oauth/consent",
       // Allow dynamic client registration
