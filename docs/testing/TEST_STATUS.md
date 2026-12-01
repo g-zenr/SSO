@@ -13,8 +13,11 @@
 | e2e-playwright | `scripts/tasks.sh test-e2e` | PARTIAL | 6 API journeys pass (Chromium) |
 | a11y | - | NOT_STARTED | axe not yet integrated |
 | security-regression | gitleaks+govulncheck | VERIFIED | 0 leaks, 0 vulns |
-| perf | k6 tests/perf | VERIFIED | authz p95 2.44ms, OPA 0.023ms |
+| perf | k6 + pgx latency | VERIFIED | authz p95 2.44ms, OPA 0.023ms, DB get p95 0.50ms |
+| backup-restore | scripts/backup-restore-test.sh | VERIFIED | schema/records/RLS/privs restored |
+| pgx-integration | scripts/test-integration.sh | VERIFIED | RLS cross-tenant under sso_runtime |
 | resilience | - | PARTIAL | resolution-failure deny covered |
-| backup-restore | runbook | IMPLEMENTED | doc only, not executed |
+| backup-restore | runbook | VERIFIED | scripts/backup-restore-test.sh executed |
+| pgx-integration | scripts/test-integration.sh | VERIFIED | 3 tests, RLS under restricted role |
 
 No test marked passed without evidence. Coverage is supplementary, not proof.

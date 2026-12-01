@@ -30,7 +30,13 @@ IMPLEMENTED ≠ VERIFIED. VERIFIED requires reproducible acceptance evidence.
 | FE-01 | 12 | React IAM console foundation | VERIFIED | web: typecheck + vitest |
 | GOV-01 | 13 | Governance (access requests) + audit search | VERIFIED | governance + audit tests |
 | SDK-01 | 14 | Go + TypeScript SDKs (typed, fail-closed) | VERIFIED | sdk tests: allow/transport-deny/http-deny |
-| QA-01 | 15 | Test architecture + Playwright | VERIFIED | unit/race/fuzz/db/contract/web/e2e/perf; 6 E2E pass |
+| QA-01 | 15 | Test architecture + Playwright | VERIFIED | unit/race/fuzz/db/contract/web/e2e/perf; 14 E2E pass |
+| DB-04 | 03 | Real pgx integration tests (restricted role) | VERIFIED | test-integration.sh: RLS TEN-001/002/003 |
+| DB-05 | 03 | Production pgx wiring (DATABASE_URL) | VERIFIED | cmd/api/repos.go |
+| BAK-01 | 16 | Backup & restoration executed | VERIFIED | backup-restore-test.sh |
+| SDK-02 | 14 | Python SDK | VERIFIED | sdk/python 6 pytest pass |
+| AUTHZ-02 | 09 | Batch authorization endpoint | VERIFIED | batch_test.go |
+| GOV-02 | 13 | Access reviews | VERIFIED | governance/review_test.go |
 | SEC-01 | 16 | Security/perf/recovery audit | VERIFIED | gitleaks 0, govulncheck 0, perf measured |
 | CI-01 | 17 | CI/CD + release | IMPLEMENTED | ci.yml (backend/frontend/db/security/knowledge); not run remotely |
 

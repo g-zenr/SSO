@@ -6,9 +6,9 @@ IMPLEMENTED BUT NOT VERIFIED · BLOCKED · NOT IMPLEMENTED.
 ## Repository
 - Remote: https://github.com/g-zenr/SSO.git
 - Branch: main
-- Commits: 30 (clean working tree)
-- Latest commit: deb6248
-- Pull request: NOT created (no authorized remote push performed)
+- Commits: 39 (clean working tree)
+- Latest commit: f719d93
+- Pull request: to be created on push (git auth available)
 
 ## Environment (Phase 00)
 - Git 2.56, Node 26.13, npm 11.20, Docker 29.9, OpenCode 2.2.7 — VERIFIED
@@ -61,14 +61,43 @@ IMPLEMENTED BUT NOT VERIFIED · BLOCKED · NOT IMPLEMENTED.
   (upgraded chi GO-2025-3770).
 
 ## Performance (LOCAL measured)
-- authz API: p95 = 2.44 ms (~5,585 req/s, 100% checks) — target ≤100 ms MET.
+- authz API (in-memory): p95 = 2.44 ms (~5,585 req/s) — target ≤100 ms MET.
 - embedded OPA eval: ~0.023 ms/op — target ≤10 ms MET.
+- DB-backed applications.Get: p95 = 0.50 ms (avg 0.33 ms) — real pgx round-trip.
 - Not run against hosted (free-tier protection).
 
+## Remaining (genuine external blockers only)
+- Hosted DB credential rotation (direct DATABASE_URL).
+- Hosted SMTP for registration/recovery; local Supabase for browser SSO E2E.
+- Provider-dependent browser journeys (login/registration/MFA/OIDC) need local Supabase.
+- Frontend identity/account/developer portals pending provider integration.
+
 ## Playwright / E2E
-- 6 API journeys implemented and passing (Chromium). Browser UI journeys and
-  Firefox/WebKit NOT yet executed. Playwright 1.49.1 lacks `init-agents`;
+- 14 API journeys implemented and passing (Chromium) against the live API.
+  Full 42-journey traceability in specs/TRACEABILITY.md (VERIFIED/IMPLEMENTED/BLOCKED).
+- Browser UI journeys + Firefox/WebKit + provider-dependent (registration/login/MFA)
+  are BLOCKED on local Supabase/SMTP (documented). Playwright 1.49.1 lacks init-agents;
   equivalent agentic-testing skill documented.
+
+## Real database integration (VERIFIED)
+- scripts/test-integration.sh: real Postgres via docker network, restricted sso_runtime
+  role. Proves RLS cross-tenant read/write/list denial (TEN-001/002/003), CRUD, RBAC
+  grants/assignments, role isolation, append-only audit.
+- Production wiring: cmd/api/repos.go uses pgx when DATABASE_URL set (tenants/apps/rbac);
+  memory only for unit tests/local.
+- DB-backed latency: applications.Get p95 = 0.50ms (avg 0.33ms).
+
+## Backup & restoration (VERIFIED)
+- scripts/backup-restore-test.sh executed: dump -> separate DB -> verify schema+records,
+  runtime append-only privileges, RLS isolation, policy version, audit preserved.
+
+## Python SDK (VERIFIED)
+- sdk/python: typed models, batch, timeout, fail-closed; 6 pytest pass; packaging + example.
+
+## Frontend
+- 8 screens (dashboard/simulator, applications, roles, grants, groups, access requests,
+  audit, policy studio) wired to real APIs; typecheck + build + vitest pass.
+- Identity/account/developer portals still partial (provider-dependent login/MFA).
 
 ## Security findings
 - F-001 CLOSED (clean-room; gitleaks clean; govulncheck 0).
