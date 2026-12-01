@@ -40,6 +40,8 @@ func main() {
 
 	h := health.New() // dependency checkers added as integrations land
 
+	tenantRepo, appRepo, rbacRepo := buildRepositories(context.Background(), logger)
+
 	authzEngine, err := authz.NewOPAEngine()
 	if err != nil {
 		logger.Error("authorization engine init failed", slog.String("error", err.Error()))
@@ -47,9 +49,9 @@ func main() {
 	}
 	handler := server.New(cfg, h,
 		server.WithAuthorization(authz.NewHandler(authzEngine)),
-		server.WithTenants(tenants.NewHandler(tenants.NewService(tenants.NewMemoryRepo()))),
-		server.WithApplications(applications.NewHandler(applications.NewService(applications.NewMemoryRepo()))),
-		server.WithRBAC(rbac.NewHandler(rbac.NewService(rbac.NewMemoryRepo()))),
+		server.WithTenants(tenants.NewHandler(tenants.NewService(tenantRepo))),
+		server.WithApplications(applications.NewHandler(applications.NewService(appRepo))),
+		server.WithRBAC(rbac.NewHandler(rbac.NewService(rbacRepo))),
 		server.WithOrgs(orgs.NewHandler(orgs.NewService(orgs.NewMemoryRepo()))),
 		server.WithPolicy(policy.NewHandler(policy.NewService(policy.NewMemoryRepo()))),
 		server.WithAudit(audit.NewHandler(audit.NewService(audit.NewMemoryRepo()))),
