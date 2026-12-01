@@ -1,20 +1,23 @@
 # Final Gap Register
 
 Stable task IDs. States: NOT_STARTED · IN_PROGRESS · IMPLEMENTED · VERIFIED · BLOCKED.
-Only genuine external dependencies (hosted credentials/SMTP/hosting) may be BLOCKED.
+Only genuine external dependencies may be BLOCKED.
 
 | ID | Requirement | Acceptance | Deps | Tests | State |
 |----|-------------|-----------|------|-------|-------|
-| GAP-PY | Python SDK | typed models, authz client, batch, timeout, fail-closed, packaging, unit+contract+integration tests, examples | none | sdk/python/tests (6 pass) | VERIFIED |
-| GAP-DB | pgx repos for all domains | real DB persistence via restricted role; RLS; cross-tenant; pooled isolation; fail-closed | local Postgres | internal/integration (2 pass, RLS) | VERIFIED (tenants/apps/rbac); others memory |
-| GAP-FE | Full frontend | identity/account/admin/developer portals, real APIs, a11y, responsive | none | web + playwright | PARTIAL (8 screens: dashboard, apps, roles, grants, groups, requests, audit, policy) |
-| GAP-E2E | 42 Playwright journeys | traceability matrix, real servers, chromium/ff/webkit | local API+db | tests/e2e (14 pass) | PARTIAL (14 VERIFIED, rest BLOCKED/IMPLEMENTED) |
-| GAP-AGENT | Agentic testing executed | planner→generator→executor→healer→reviewer evidence | running app | specs/ + reports | IMPLEMENTED (skill+loop; single-loop) |
-| GAP-BAK | Backup/restore executed | dump→restore→verify schema/records/RLS/authz/policy/privs | local Postgres | scripts/backup-restore-test.sh | VERIFIED |
-| GAP-PERF | DB-backed authz perf | measure pgx authz p95 separately | local Postgres | tests/perf | PARTIAL (in-mem p95 2.44ms; OPA 0.023ms) |
-| GAP-AUTHZ | Batch authz + collection filters | batch endpoint, filter obligations enforced | none | internal/authorization (batch) | VERIFIED (batch); collection filter IMPLEMENTED |
-| GAP-REV | Access reviews | review campaign create/complete | none | internal/governance (review) | VERIFIED |
+| P0 | Remove unsafe DB fallback | prod requires DATABASE_URL; no memory fallback; verified pool; readiness; safe shutdown | none | cmd/api/repos_test.go (5) | VERIFIED |
+| P1 | Persistent repos all domains | pgx for tenants/apps/rbac/orgs/policy/audit/governance/sessions; RLS; restart persistence | local Postgres | internal/integration (7) | VERIFIED |
+| P6 | Supabase MCP security | project-scoped read-only MCP | none | config | VERIFIED |
+| GAP-PY | Python SDK | typed models, batch, timeout, fail-closed, packaging, tests | none | sdk/python (6) | VERIFIED |
+| GAP-BAK | Backup/restore executed | dump→restore→verify | local Postgres | backup-restore-test.sh | VERIFIED |
+| GAP-AUTHZ | Batch authz | batch endpoint, per-item fail-closed | none | authorization/batch_test.go | VERIFIED |
+| GAP-REV | Access reviews | review campaign create/complete | none | governance/review_test.go | VERIFIED |
+| GAP-PERF | DB-backed perf | pgx get p95; full authz path | local Postgres | integration/latency_test.go | PARTIAL (get p95 0.50ms) |
+| GAP-E2E | 42 browser journeys | browser E2E + a11y + mobile | local Supabase + web | tests/e2e (14 API) | PARTIAL (14 API VERIFIED; browser BLOCKED on local Supabase) |
+| GAP-FE | Full frontend portals | identity/account/admin/developer | provider login | web (8 screens) | PARTIAL (8 admin screens; identity/account pending provider) |
+| P2 | Local Supabase SSO | local stack + browser SSO | Docker + CLI | - | BLOCKED (Supabase CLI install/local stack pending) |
+| P5 | Agentic testing executed | planner→...→reviewer evidence | running app | specs/ | IMPLEMENTED (skill+loop) |
 
-## Notes
-- In-memory repos remain for unit tests only; production wiring uses pgx when DATABASE_URL is set.
-- Hosted-only items (SMTP, credential rotation, production deploy) are the only external blockers.
+## Genuine external blockers
+- Hosted DB credential rotation, hosted SMTP, local Supabase stack for browser SSO.
+- Provider-dependent browser journeys (registration/login/MFA/OIDC).

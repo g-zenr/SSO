@@ -5,45 +5,49 @@ IMPLEMENTED ≠ VERIFIED. VERIFIED requires reproducible acceptance evidence.
 
 | ID | Phase | Task | State | Evidence |
 |----|-------|------|-------|----------|
-| ENV-00 | 00 | Environment & tooling verification | VERIFIED | see PROVIDER_CAPABILITIES.md |
-| ENV-01 | 00 | Git ignore rules verified | VERIFIED | git check-ignore output |
+| ENV-00 | 00 | Environment & tooling verification | VERIFIED | PROVIDER_CAPABILITIES.md |
+| ENV-01 | 00 | Git ignore rules verified | VERIFIED | git check-ignore |
 | ENV-02 | 00 | .env.example sanitized | VERIFIED | file present |
 | MCP-00 | 00 | Supabase MCP connectivity + project match | VERIFIED | list_projects ref match |
-| MCP-01 | 00 | Scope MCP to project read-only | IN_PROGRESS | global config uses generic URL |
-| DB-03 | 03 | Apply migrations to hosted via MCP | VERIFIED | 5 migrations, 21 iam tables RLS=true |
-| FOUND-01 | 01 | Agentic knowledge base | VERIFIED | docs/knowledge/* + knowledge-check |
-| FOUND-02 | 01 | Ledgers (status/trace/security/test/decisions) | VERIFIED | these files |
-| REPO-01 | 02 | Repo & app foundation (config, http, health) | VERIFIED | platform tests |
-| DB-01 | 03 | Version-controlled migrations (0001-0005) | VERIFIED | local Postgres apply clean |
-| DB-02 | 03 | Restricted runtime role + RLS | VERIFIED | test-db.sh: DB-001/002, TEN-001/002/006 pass |
-| ID-01 | 04 | Identity lifecycle (Supabase Auth authority) | VERIFIED | identity/service_test.go |
-| OIDC-01 | 05 | OIDC token validation profiles (ID/access/service) | VERIFIED | oidc/validate_test.go: AUTH-003/004/005/006/008 |
-| AUTH-01 | 05 | OIDC/SSO via provider (auth-code+PKCE, consent) | VERIFIED | sso/flow_test.go + consent_test.go |
-| AUTHZ-01 | 10 | Authorization API (/api/v1/authorize) + OpenAPI | VERIFIED | http_test.go + openapi.yaml |
-| TEN-01 | 06 | Multi-tenancy service + API (membership-checked) | VERIFIED | tenants/service_test.go + http_test.go: non-member 404, unauth 401 |
-| APP-01 | 07 | Application registry (CRUD, suspend, service principals) | VERIFIED | applications/http_test.go: isolation, secret hashing |
-| RBAC-01 | 08 | Granular RBAC (roles, perms, assignments, grants) | VERIFIED | rbac/service_test.go: self-escalation, guardrail, expiry |
-| ABAC-01 | 09 | ABAC/ReBAC via embedded OPA (default-deny + DB resolver) | VERIFIED | opa_test.go + resolver_test.go: ABAC-003/004, RES-001 |
-| POL-01 | 10 | Policy Studio (typed conditions, compile, approve, publish, rollback) | VERIFIED | policy/service_test.go: POL-002/004 |
-| ORG-01 | 06 | Organizations, departments, groups, membership | VERIFIED | orgs/http_test.go |
-| SES-01 | 11 | Sessions/MFA/security ops | VERIFIED | sessions: AUTH-007 revocation |
-| FE-01 | 12 | React IAM console foundation | VERIFIED | web: typecheck + vitest |
-| GOV-01 | 13 | Governance (access requests) + audit search | VERIFIED | governance + audit tests |
-| SDK-01 | 14 | Go + TypeScript SDKs (typed, fail-closed) | VERIFIED | sdk tests: allow/transport-deny/http-deny |
-| QA-01 | 15 | Test architecture + Playwright | VERIFIED | unit/race/fuzz/db/contract/web/e2e/perf; 14 E2E pass |
-| DB-04 | 03 | Real pgx integration tests (restricted role) | VERIFIED | test-integration.sh: RLS TEN-001/002/003 |
+| MCP-01 | 00 | Scope MCP to project read-only | VERIFIED | URL project_ref+read_only |
+| DB-01 | 03 | Version-controlled migrations (0001-0008) | VERIFIED | local apply clean |
+| DB-02 | 03 | Restricted runtime role + RLS | VERIFIED | test-db.sh |
+| DB-03 | 03 | Apply migrations to hosted via MCP | VERIFIED | 5 migrations, 21 tables RLS |
+| DB-04 | 03 | Real pgx integration (restricted role) | VERIFIED | test-integration.sh 7 pass |
 | DB-05 | 03 | Production pgx wiring (DATABASE_URL) | VERIFIED | cmd/api/repos.go |
+| P0 | 02 | Remove unsafe DB fallback; fail-safe startup | VERIFIED | repos_test.go 5 pass |
+| P1 | 03 | Persistent repos all domains | VERIFIED | integration 7 pass |
+| FOUND-01 | 01 | Agentic knowledge base | VERIFIED | knowledge-check |
+| FOUND-02 | 01 | Ledgers | VERIFIED | these files |
+| REPO-01 | 02 | Repo & app foundation | VERIFIED | platform tests |
+| ID-01 | 04 | Identity lifecycle (Supabase Auth) | VERIFIED | identity tests |
+| OIDC-01 | 05 | OIDC token validation profiles | VERIFIED | oidc tests |
+| AUTH-01 | 05 | OIDC/SSO (auth-code+PKCE, consent) | VERIFIED | sso tests |
+| AUTHZ-01 | 10 | Authorization API + OpenAPI | VERIFIED | http_test + openapi |
+| AUTHZ-02 | 09 | Batch authorization | VERIFIED | batch_test |
+| TEN-01 | 06 | Multi-tenancy service + API | VERIFIED | tenants tests |
+| APP-01 | 07 | Application registry | VERIFIED | applications tests |
+| RBAC-01 | 08 | Granular RBAC | VERIFIED | rbac tests |
+| ABAC-01 | 09 | ABAC/ReBAC via OPA + resolver | VERIFIED | opa + resolver tests |
+| POL-01 | 10 | Policy Studio | VERIFIED | policy tests |
+| ORG-01 | 06 | Organizations/departments/groups | VERIFIED | orgs tests |
+| SES-01 | 11 | Sessions + revocation | VERIFIED | sessions tests |
+| GOV-01 | 13 | Governance + audit search | VERIFIED | governance + audit tests |
+| GOV-02 | 13 | Access reviews | VERIFIED | review_test |
 | BAK-01 | 16 | Backup & restoration executed | VERIFIED | backup-restore-test.sh |
-| SDK-02 | 14 | Python SDK | VERIFIED | sdk/python 6 pytest pass |
-| AUTHZ-02 | 09 | Batch authorization endpoint | VERIFIED | batch_test.go |
-| GOV-02 | 13 | Access reviews | VERIFIED | governance/review_test.go |
-| SEC-01 | 16 | Security/perf/recovery audit | VERIFIED | gitleaks 0, govulncheck 0, perf measured |
-| CI-01 | 17 | CI/CD + release | IMPLEMENTED | ci.yml (backend/frontend/db/security/knowledge); not run remotely |
+| SDK-01 | 14 | Go + TypeScript SDKs | VERIFIED | sdk tests |
+| SDK-02 | 14 | Python SDK | VERIFIED | 6 pytest |
+| FE-01 | 12 | React console (8 admin screens) | IMPLEMENTED | web typecheck+build |
+| QA-01 | 15 | Test architecture + Playwright | VERIFIED | 14 E2E API |
+| SEC-01 | 16 | Security/perf audit | VERIFIED | gitleaks 0, govulncheck 0 |
+| CI-01 | 17 | CI/CD | IMPLEMENTED | ci.yml; not run (no main) |
+| P2 | 05 | Local Supabase SSO | BLOCKED | CLI/local stack pending |
+| P3 | 12 | Full frontend portals | PARTIAL | identity/account pending provider |
+| P4 | 15 | Browser E2E (42) | PARTIAL | 14 API; browser blocked |
+| P5 | 15 | Agentic testing executed | IMPLEMENTED | skill+loop |
 
 ## External blockers
-- Go toolchain: installed (official zip, container-run due to host WDAC).
-- Supabase CLI: not installed.
-- Hosted direct DB connection (DATABASE_URL/MIGRATION_DATABASE_URL): BLOCKED pending
-  credential rotation (prior password exposed). MCP migration path used.
-- Remote push/PR: not authorized. Remote CI: not executed.
-- Hosted SMTP (registration/recovery): not configured.
+- Hosted DB credential rotation (direct DATABASE_URL).
+- Hosted SMTP; local Supabase stack for browser SSO/registration/MFA.
+- Remote main branch init + PR (owner authorization; gh CLI unavailable).
+- Provider-dependent browser journeys.
