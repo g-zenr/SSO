@@ -40,7 +40,15 @@ func main() {
 
 	h := health.New() // dependency checkers added as integrations land
 
-	tenantRepo, appRepo, rbacRepo := buildRepositories(context.Background(), logger)
+	repos, err := buildRepositories(context.Background(), cfg, logger)
+	if err != nil {
+		// Fail safe: never fall back to memory on DB errors (P0).
+		logger.Error("repository initialization failed; refusing to start", slog.String("error", err.Error()))
+		os.Exit(1)
+	}
+	defer repos.close()
+
+	h = health.New(health.Checker{Name: "database", Fn: repos.ready})
 
 	authzEngine, err := authz.NewOPAEngine()
 	if err != nil {
@@ -49,9 +57,9 @@ func main() {
 	}
 	handler := server.New(cfg, h,
 		server.WithAuthorization(authz.NewHandler(authzEngine)),
-		server.WithTenants(tenants.NewHandler(tenants.NewService(tenantRepo))),
-		server.WithApplications(applications.NewHandler(applications.NewService(appRepo))),
-		server.WithRBAC(rbac.NewHandler(rbac.NewService(rbacRepo))),
+		server.WithTenants(tenants.NewHandler(tenants.NewService(repos.tenants))),
+		server.WithApplications(applications.NewHandler(applications.NewService(repos.applications))),
+		server.WithRBAC(rbac.NewHandler(rbac.NewService(repos.rbac))),
 		server.WithOrgs(orgs.NewHandler(orgs.NewService(orgs.NewMemoryRepo()))),
 		server.WithPolicy(policy.NewHandler(policy.NewService(policy.NewMemoryRepo()))),
 		server.WithAudit(audit.NewHandler(audit.NewService(audit.NewMemoryRepo()))),
