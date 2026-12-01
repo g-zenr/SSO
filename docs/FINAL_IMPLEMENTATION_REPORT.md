@@ -5,10 +5,11 @@ IMPLEMENTED BUT NOT VERIFIED · BLOCKED · NOT IMPLEMENTED.
 
 ## Repository
 - Remote: https://github.com/g-zenr/SSO.git
-- Branch: main
+- Branch: main (local); pushed implementation branch: implementation/autonomous-iam
 - Commits: 39 (clean working tree)
-- Latest commit: f719d93
-- Pull request: to be created on push (git auth available)
+- Latest commit: 5446224
+- Remote push: VERIFIED (origin/implementation/autonomous-iam at 5446224)
+- Pull request: NOT created (gh CLI unavailable; create via GitHub UI/API)
 
 ## Environment (Phase 00)
 - Git 2.56, Node 26.13, npm 11.20, Docker 29.9, OpenCode 2.2.7 — VERIFIED
@@ -106,10 +107,10 @@ IMPLEMENTED BUT NOT VERIFIED · BLOCKED · NOT IMPLEMENTED.
 - GO-2025-3770 (chi) FIXED by upgrade to v5.2.2.
 
 ## Not implemented / partial
-- Full browser E2E for all 42 journeys; Firefox/WebKit.
-- Python SDK.
-- pgx repository integration tests (blocked on DATABASE_URL).
-- Production hardening: distributed rate limiting, managed backup, deployment.
+- Full browser E2E for all 42 journeys; Firefox/WebKit (provider/local Supabase blocked).
+- Python SDK: DONE. pgx integration: DONE (tenants/apps/rbac).
+- Frontend identity/account/developer portals (provider-dependent login/MFA).
+- Distributed rate limiting, managed backup, production deployment.
 - Hosted SSO/registration/recovery live verification (needs SMTP + rotation).
 
 ## Infrastructure cost
