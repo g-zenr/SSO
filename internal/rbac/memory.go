@@ -74,7 +74,7 @@ func (m *MemoryRepo) ListRoles(ctx context.Context, tenantID string) ([]Role, er
 	return out, nil
 }
 
-func (m *MemoryRepo) SetRolePermission(ctx context.Context, roleID, permissionID, effect string) error {
+func (m *MemoryRepo) SetRolePermission(ctx context.Context, tenantID, roleID, permissionID, effect string) error {
 	m.mu.Lock(); defer m.mu.Unlock()
 	if m.rolePerms[roleID] == nil { m.rolePerms[roleID] = map[string]string{} }
 	m.rolePerms[roleID][permissionID] = effect

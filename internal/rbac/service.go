@@ -92,7 +92,7 @@ type Repository interface {
 	CreateRole(ctx context.Context, r Role) (Role, error)
 	GetRole(ctx context.Context, tenantID, id string) (Role, error)
 	ListRoles(ctx context.Context, tenantID string) ([]Role, error)
-	SetRolePermission(ctx context.Context, roleID, permissionID, effect string) error
+	SetRolePermission(ctx context.Context, tenantID, roleID, permissionID, effect string) error
 	ListRolePermissions(ctx context.Context, tenantID, roleID string) ([]Permission, error)
 	CreateAssignment(ctx context.Context, a RoleAssignment) (RoleAssignment, error)
 	ListAssignments(ctx context.Context, tenantID, profileID string) ([]RoleAssignment, error)
@@ -144,7 +144,7 @@ func (s *Service) CreateRole(ctx context.Context, tenantID string, in CreateRole
 		if found.IsGuardrail {
 			return Role{}, ErrValidation // cannot grant guardrail perms via custom role
 		}
-		if err := s.repo.SetRolePermission(ctx, created.ID, found.ID, "allow"); err != nil {
+		if err := s.repo.SetRolePermission(ctx, tenantID, created.ID, found.ID, "allow"); err != nil {
 			return Role{}, err
 		}
 	}
