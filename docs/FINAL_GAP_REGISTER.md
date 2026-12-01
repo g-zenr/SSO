@@ -15,7 +15,7 @@ Only genuine external dependencies may be BLOCKED.
 | GAP-PERF | DB-backed perf | pgx get p95; full authz path | local Postgres | integration/latency_test.go | PARTIAL (get p95 0.50ms) |
 | GAP-E2E | 42 browser journeys | browser E2E + a11y + mobile | local Supabase + web | tests/e2e (14 API) | PARTIAL (14 API VERIFIED; browser BLOCKED on local Supabase) |
 | GAP-FE | Full frontend portals | identity/account/admin/developer | provider login | web (8 screens) | PARTIAL (8 admin screens; identity/account pending provider) |
-| P2 | Local Supabase SSO | local stack + browser SSO | Docker + CLI | - | BLOCKED (Supabase CLI install/local stack pending) |
+| P2 | Local Supabase SSO | local stack + browser SSO | Docker + CLI | - | PARTIAL (stack up; Auth+OIDC+Mailpit+user-reg verified; browser flow pending) |
 | P5 | Agentic testing executed | planner→...→reviewer evidence | running app | specs/ | IMPLEMENTED (skill+loop) |
 
 ## Genuine external blockers
