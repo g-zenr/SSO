@@ -30,28 +30,28 @@ type Condition struct {
 
 // Policy is a logical policy.
 type Policy struct {
-	ID          string
-	TenantID    string
-	Key         string
-	Name        string
-	Description string
-	Status      string
-	CreatedBy   string
-	CreatedAt   time.Time
-	UpdatedAt   time.Time
+	ID          string    `json:"id"`
+	TenantID    string    `json:"tenant_id"`
+	Key         string    `json:"key"`
+	Name        string    `json:"name"`
+	Description string    `json:"description"`
+	Status      string    `json:"status"`
+	CreatedBy   string    `json:"created_by"`
+	CreatedAt   time.Time `json:"created_at"`
+	UpdatedAt   time.Time `json:"updated_at"`
 }
 
 // Version is an immutable policy version.
 type Version struct {
-	ID          string
-	PolicyID    string
-	Version     int
-	Conditions  []Condition
-	RegoSource  string
-	Status      string
-	ApprovedBy  string
-	PublishedAt *time.Time
-	CreatedAt   time.Time
+	ID          string     `json:"id"`
+	PolicyID    string     `json:"policy_id"`
+	Version     int        `json:"version"`
+	Conditions  []Condition `json:"conditions"`
+	RegoSource  string     `json:"rego_source"`
+	Status      string     `json:"status"`
+	ApprovedBy  string     `json:"approved_by"`
+	PublishedAt *time.Time `json:"published_at"`
+	CreatedAt   time.Time  `json:"created_at"`
 }
 
 // Repository persists policies within a tenant context (RLS enforced).

@@ -19,16 +19,16 @@ var (
 
 // AccessRequest is a request for access.
 type AccessRequest struct {
-	ID          string
-	TenantID    string
-	RequesterID string
-	RoleID      string
-	Reason      string
-	Status      string // pending, approved, rejected, expired
-	ApproverID  string
-	ExpiresAt   *time.Time
-	CreatedAt   time.Time
-	UpdatedAt   time.Time
+	ID          string     `json:"id"`
+	TenantID    string     `json:"tenant_id"`
+	RequesterID string     `json:"requester_id"`
+	RoleID      string     `json:"role_id"`
+	Reason      string     `json:"reason"`
+	Status      string     `json:"status"`
+	ApproverID  string     `json:"approver_id"`
+	ExpiresAt   *time.Time `json:"expires_at"`
+	CreatedAt   time.Time  `json:"created_at"`
+	UpdatedAt   time.Time  `json:"updated_at"`
 }
 
 // Repository persists access requests within a tenant context (RLS enforced).
