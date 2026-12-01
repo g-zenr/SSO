@@ -64,7 +64,7 @@ func (m *MemoryRepo) NextVersion(ctx context.Context, tenantID, policyID string)
 	return max, nil
 }
 
-func (m *MemoryRepo) CreateVersion(ctx context.Context, v Version) (Version, error) {
+func (m *MemoryRepo) CreateVersion(ctx context.Context, tenantID string, v Version) (Version, error) {
 	m.mu.Lock(); defer m.mu.Unlock()
 	m.verSeq++
 	v.ID = "ver-" + itoa(m.verSeq)

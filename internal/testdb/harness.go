@@ -76,9 +76,11 @@ func Reset(t *testing.T, adminURL string) {
 	}
 	defer db.Close()
 	tables := []string{
+		"iam.sessions",
 		"iam.group_members", "iam.groups", "iam.departments", "iam.organizations",
 		"iam.memberships", "iam.profiles", "iam.service_principals",
 		"iam.application_scopes", "iam.applications", "iam.tenants",
+		"governance.access_requests",
 		"authz.grants", "authz.role_assignments", "authz.role_permissions",
 		"authz.roles", "authz.permissions",
 		"policy.policy_approvals", "policy.policy_bindings", "policy.policy_versions",

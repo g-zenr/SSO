@@ -9,8 +9,13 @@ import (
 	"time"
 
 	"github.com/g-zenr/SSO/internal/applications"
+	"github.com/g-zenr/SSO/internal/audit"
+	"github.com/g-zenr/SSO/internal/governance"
+	"github.com/g-zenr/SSO/internal/orgs"
 	"github.com/g-zenr/SSO/internal/platform/config"
+	"github.com/g-zenr/SSO/internal/policy"
 	"github.com/g-zenr/SSO/internal/rbac"
+	"github.com/g-zenr/SSO/internal/sessions"
 	"github.com/g-zenr/SSO/internal/tenants"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -23,6 +28,11 @@ type repoSet struct {
 	tenants      tenants.Repository
 	applications applications.Repository
 	rbac         rbac.Repository
+	orgs         orgs.Repository
+	policy       policy.Repository
+	audit        audit.Repository
+	governance   governance.Repository
+	sessions     sessions.Repository
 	close        func()
 	ready        func(context.Context) error
 }
@@ -49,6 +59,11 @@ func buildRepositories(ctx context.Context, cfg config.Config, logger *slog.Logg
 			tenants:      tenants.NewMemoryRepo(),
 			applications: applications.NewMemoryRepo(),
 			rbac:         rbac.NewMemoryRepo(),
+			orgs:         orgs.NewMemoryRepo(),
+			policy:       policy.NewMemoryRepo(),
+			audit:        audit.NewMemoryRepo(),
+			governance:   governance.NewMemoryRepo(),
+			sessions:     sessions.NewMemoryRepo(),
 			close:        func() {},
 			ready:        func(context.Context) error { return nil },
 		}, nil
@@ -62,6 +77,11 @@ func buildRepositories(ctx context.Context, cfg config.Config, logger *slog.Logg
 		tenants:      tenants.NewPGRepo(pool),
 		applications: applications.NewPGRepo(pool),
 		rbac:         rbac.NewPGRepo(pool),
+		orgs:         orgs.NewPGRepo(pool),
+		policy:       policy.NewPGRepo(pool),
+		audit:        audit.NewPGRepo(pool),
+		governance:   governance.NewPGRepo(pool),
+		sessions:     sessions.NewPGRepo(pool),
 		close:        pool.Close,
 		ready: func(ctx context.Context) error {
 			rctx, cancel := context.WithTimeout(ctx, 3*time.Second)

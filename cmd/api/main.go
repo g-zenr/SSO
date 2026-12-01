@@ -60,11 +60,11 @@ func main() {
 		server.WithTenants(tenants.NewHandler(tenants.NewService(repos.tenants))),
 		server.WithApplications(applications.NewHandler(applications.NewService(repos.applications))),
 		server.WithRBAC(rbac.NewHandler(rbac.NewService(repos.rbac))),
-		server.WithOrgs(orgs.NewHandler(orgs.NewService(orgs.NewMemoryRepo()))),
-		server.WithPolicy(policy.NewHandler(policy.NewService(policy.NewMemoryRepo()))),
-		server.WithAudit(audit.NewHandler(audit.NewService(audit.NewMemoryRepo()))),
-		server.WithGovernance(governance.NewHandler(governance.NewService(governance.NewMemoryRepo()))),
-		server.WithSessions(sessions.NewHandler(sessions.NewService(sessions.NewMemoryRepo()))),
+		server.WithOrgs(orgs.NewHandler(orgs.NewService(repos.orgs))),
+		server.WithPolicy(policy.NewHandler(policy.NewService(repos.policy))),
+		server.WithAudit(audit.NewHandler(audit.NewService(repos.audit))),
+		server.WithGovernance(governance.NewHandler(governance.NewService(repos.governance))),
+		server.WithSessions(sessions.NewHandler(sessions.NewService(repos.sessions))),
 	)
 
 	addr := ":8080"

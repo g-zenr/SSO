@@ -60,7 +60,7 @@ type Repository interface {
 	GetPolicy(ctx context.Context, tenantID, id string) (Policy, error)
 	ListPolicies(ctx context.Context, tenantID string) ([]Policy, error)
 	NextVersion(ctx context.Context, tenantID, policyID string) (int, error)
-	CreateVersion(ctx context.Context, v Version) (Version, error)
+	CreateVersion(ctx context.Context, tenantID string, v Version) (Version, error)
 	GetVersion(ctx context.Context, tenantID, versionID string) (Version, error)
 	ListVersions(ctx context.Context, tenantID, policyID string) ([]Version, error)
 	SetVersionStatus(ctx context.Context, tenantID, versionID, status string) error
@@ -104,7 +104,7 @@ func (s *Service) CreateDraft(ctx context.Context, tenantID, authorID string, in
 	}
 	n, _ := s.repo.NextVersion(ctx, tenantID, created.ID)
 	v := Version{PolicyID: created.ID, Version: n + 1, Conditions: in.Conditions, RegoSource: rego, Status: "draft", CreatedAt: time.Now()}
-	sv, err := s.repo.CreateVersion(ctx, v)
+	sv, err := s.repo.CreateVersion(ctx, tenantID, v)
 	return created, sv, err
 }
 
@@ -122,7 +122,7 @@ func (s *Service) AddVersion(ctx context.Context, tenantID, policyID string, con
 	}
 	n, _ := s.repo.NextVersion(ctx, tenantID, policyID)
 	v := Version{PolicyID: policyID, Version: n + 1, Conditions: conditions, RegoSource: rego, Status: "draft", CreatedAt: time.Now()}
-	return s.repo.CreateVersion(ctx, v)
+	return s.repo.CreateVersion(ctx, tenantID, v)
 }
 
 // Approve approves a draft version. Separation of duties: an author cannot
