@@ -43,6 +43,7 @@ func New(cfg config.Config, h *health.Handler, opts ...Option) http.Handler {
 		})
 		if o.authz != nil {
 			r.Post("/authorize", o.authz.Authorize)
+			r.Post("/authorize/batch", o.authz.AuthorizeBatch)
 		}
 		if o.tenants != nil {
 			o.tenants.Routes(r)
