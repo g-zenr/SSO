@@ -1,0 +1,9 @@
+README.md
+pyproject.toml
+src/sso_sdk/__init__.py
+src/sso_sdk.egg-info/PKG-INFO
+src/sso_sdk.egg-info/SOURCES.txt
+src/sso_sdk.egg-info/dependency_links.txt
+src/sso_sdk.egg-info/requires.txt
+src/sso_sdk.egg-info/top_level.txt
+tests/test_sdk.py
